@@ -52,6 +52,12 @@
                                 <strong>Deadline:</strong>
                                 @opportunity.Deadline.ToString("dd MMMM yyyy")
                             </div>
+                            <a asp-controller="Student"
+                               asp-action="Details"
+                               asp-route-id="@opportunity.Id"
+                               class="student-view-btn">
+                                View Details →
+                            </a>
 
                             @if (daysLeft >= 0)
                             {
@@ -136,6 +142,12 @@
                                 <strong>Deadline:</strong>
                                 @opportunity.Deadline.ToString("dd MMMM yyyy")
                             </div>
+                            <a asp-controller="Student"
+                               asp-action="Details"
+                               asp-route-id="@opportunity.Id"
+                               class="student-view-btn">
+                                View Details →
+                            </a>
 
                             @if (daysLeft >= 0)
                             {

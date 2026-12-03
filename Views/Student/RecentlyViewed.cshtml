@@ -1,0 +1,51 @@
+﻿@model NextStepMVC.Models.Opportunity
+
+@{
+    ViewData["Title"] = "Recently Viewed";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Recently Viewed Opportunity</h2>
+
+    <div class="card shadow p-4">
+
+        <h3>@Model.Title</h3>
+
+        <h5 class="text-muted">@Model.Organization</h5>
+
+        <hr />
+
+        <p>
+            <strong>Type:</strong> @Model.Type
+        </p>
+
+        <p>
+            <strong>Description:</strong> @Model.Description
+        </p>
+
+        <p>
+            <strong>Location:</strong> @Model.Location
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            @Model.Deadline.ToString("dd MMMM yyyy")
+        </p>
+
+        <a asp-controller="Student"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            View Details
+        </a>
+
+        <a asp-controller="Student"
+           asp-action="Index"
+           class="btn btn-outline-secondary mt-2">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>

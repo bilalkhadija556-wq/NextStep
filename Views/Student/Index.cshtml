@@ -45,6 +45,13 @@
                         Scholarships
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link"
+                       asp-controller="Student"
+                       asp-action="RecentlyViewed">
+                        Recently Viewed
+                    </a>
+                </li>
 
                 <li class="nav-item">
                     <a class="nav-link"
@@ -240,8 +247,27 @@
 
 </footer>
 @section Scripts {
+    <script src="~/js/signalr.min.js"></script>
     <script>
         $(document).ready(function () {
+        // Create SignalR connection
+        var connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationHub")
+            .build();
+
+        // Receive notifications from Admin
+        connection.on("ReceiveNotification", function (message) {
+            alert(message);
+        });
+
+        // Start SignalR connection
+        connection.start()
+            .then(function () {
+                console.log("SignalR Connected!");
+            })
+            .catch(function (err) {
+                console.error("SignalR Connection Error: ", err);
+            });
 
             $("#studentSearchForm").submit(function (e) {
 

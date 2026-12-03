@@ -105,33 +105,7 @@
             <p>A quick overview of opportunity management.</p>
         </div>
 
-        <div class="row g-4">
-
-            <div class="col-md-6 col-lg-4">
-                <div class="admin-stat-card">
-                    <div class="admin-stat-icon">📋</div>
-                    <h3>All Opportunities</h3>
-                    <p><span id="totalCount">@Model.Count()</span> opportunities available.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="admin-stat-card">
-                    <div class="admin-stat-icon">💼</div>
-                    <h3>Internships</h3>
-                    <p><span id="internshipCount">@Model.Count(o => o.Type == "Internship")</span> internships available.</p>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-4">
-                <div class="admin-stat-card">
-                    <div class="admin-stat-icon">🏆</div>
-                    <h3>Scholarships</h3>
-                    <p><span id="scholarshipCount">@Model.Count(o => o.Type == "Scholarship")</span> scholarships available.</p>
-                </div>
-            </div>
-
-        </div>
+        @await Component.InvokeAsync("OpportunityStats")
 
     </div>
 

@@ -3,6 +3,7 @@ using NextStepMVC.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using NextStepMVC.Data;
+using NextStepMVC.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +18,17 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddScoped<IOpportunityRepository, OpportunityRepository>();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 builder.Services.AddControllersWithViews();
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -69,6 +80,8 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseSession();
+
 app.UseAuthentication();
 
 app.UseAuthorization();
@@ -82,5 +95,6 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapHub<NotificationHub>("/notificationHub");
 
 app.Run();

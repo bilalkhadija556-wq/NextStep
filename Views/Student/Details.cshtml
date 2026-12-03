@@ -1,0 +1,58 @@
+﻿@model NextStepMVC.Models.Opportunity
+
+@{
+    ViewData["Title"] = "Opportunity Details";
+}
+
+<div class="container mt-5">
+
+    <a asp-controller="Student"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
+        ← Back to Dashboard
+    </a>
+
+    <div class="card shadow p-4">
+
+        <h2>@Model.Title</h2>
+
+        <h5 class="text-muted">@Model.Organization</h5>
+
+        <hr />
+
+        <p>
+            <strong>Type:</strong> @Model.Type
+        </p>
+
+        <p>
+            <strong>Description:</strong> @Model.Description
+        </p>
+
+        <p>
+            <strong>Location:</strong> @Model.Location
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            @Model.Deadline.ToString("dd MMMM yyyy")
+        </p>
+
+        @if (Model.Deadline.Date >= DateTime.Today)
+        {
+            <a href="@Model.ApplicationLink"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Apply Now →
+            </a>
+        }
+        else
+        {
+            <span class="btn btn-secondary">
+                Applications Closed
+            </span>
+        }
+
+    </div>
+
+</div>

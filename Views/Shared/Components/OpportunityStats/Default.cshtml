@@ -1,0 +1,38 @@
+﻿@model dynamic
+
+<div class="row g-4">
+
+    <div class="col-md-6 col-lg-4">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">📋</div>
+            <h3>All Opportunities</h3>
+            <p>
+                <span id="totalCount">@Model.Total</span>
+                opportunities available.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">💼</div>
+            <h3>Internships</h3>
+            <p>
+                <span id="internshipCount">@Model.Internships</span>
+                internships available.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="admin-stat-card">
+            <div class="admin-stat-icon">🏆</div>
+            <h3>Scholarships</h3>
+            <p>
+                <span id="scholarshipCount">@Model.Scholarships</span>
+                scholarships available.
+            </p>
+        </div>
+    </div>
+
+</div>
